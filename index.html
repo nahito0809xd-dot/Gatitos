@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Gatitos</title>
+    <style>
+        /* Estilos generales y colores pastel */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6e6;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff66a3;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Estilo del botón */
+        button {
+            background-color: #ff99c2;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s, transform 0.1s;
+            margin-bottom: 30px;
+        }
+
+        button:hover {
+            background-color: #ff66a3;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        /* Contenedor de la galería (Grid) */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Estilo de cada imagen de gatito */
+        .gatito-card {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .gatito-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .gatito-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🐾 Galería de Gatitos 🐾</h1>
+    <p>¡Presiona el botón para agregar más ternura a tu día!</p>
+    
+    <button onclick="cargarGatito()">¡Quiero ver otro gatito!</button>
+
+    <div id="galeria" class="galeria"></div>
+
+    <script>
+        // Función para cargar los gatitos desde la API
+        async function cargarGatito() {
+            try {
+                // Hacemos la petición a The Cat API
+                const respuesta = await fetch('https://api.thecatapi.com/v1/images/search');
+                const datos = await respuesta.json();
+                const urlImagen = datos[0].url;
+
+                // Creamos los elementos HTML para la nueva imagen
+                const galeria = document.getElementById('galeria');
+                
+                const card = document.createElement('div');
+                card.className = 'gatito-card';
+
+                const imagen = document.createElement('img');
+                imagen.src = urlImagen;
+                imagen.alt = 'Un lindo gatito aleatorio';
+
+                // Agregamos la imagen a la tarjeta, y la tarjeta a la galería
+                card.appendChild(imagen);
+                
+                // Lo agregamos al principio para ver el nuevo gatito de inmediato
+                galeria.insertBefore(card, galeria.firstChild);
+
+            } catch (error) {
+                console.error("Hubo un error al cargar el gatito:", error);
+                alert("Ups, no pudimos encontrar un gatito en este momento. ¡Inténtalo de nuevo!");
+            }
+        }
+
+        // Cargar 3 gatitos automáticamente al abrir la página
+        window.onload = () => {
+            cargarGatito();
+            cargarGatito();
+            cargarGatito();
+        };
+    </script>
+
+</body>
+</html>
